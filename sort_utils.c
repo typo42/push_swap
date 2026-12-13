@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   sort_utils.c                                      :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: giarovoi <8361011@gmail.com>              #+#  +:+       +#+         */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/07 18:33:49 by giarovoi         #+#    #+#              */
-/*   Updated: 2026/12/07 18:33:49 by giarovoi        ###   ########.fr        */
+/*   Created: 2026/12/07 18:33:49 by username         #+#    #+#              */
+/*   Updated: 2026/12/13 23:34:51 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,10 @@ t_strategy	select_strategy(t_strategy requested_strategy, double disorder)
 void	sort(t_stack *a, t_stack *b, t_strategy strategy, t_stats *stats)
 {
 	if (strategy == SIMPLE)
+	{
 		sort_simple_min_extraction(a, b, stats);
+		return ;
+	}
 	rank_stack(a);
 	if (strategy == MEDIUM)
 		sort_medium_chunk_based(a, b, stats);
