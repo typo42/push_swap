@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/02 16:49:11 by username         #+#    #+#              */
-/*   Updated: 2026/12/14 01:12:16 by username        ###   ########.fr        */
+/*   Updated: 2026/12/14 01:51:05 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define PUSH_SWAP_H
 
 # include "libft/libft.h"
-# include <stdio.h>
 # include <stdlib.h>
 # include <stddef.h>
 # include <unistd.h>
@@ -34,12 +33,6 @@ typedef struct s_stack
 	t_node	*tail;
 	size_t	size;
 }	t_stack;
-
-typedef struct s_parse_result
-{
-	int	value;
-	int	ok;
-}	t_parse_result;
 
 typedef enum e_strategy
 {
