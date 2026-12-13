@@ -102,6 +102,8 @@ double		compute_disorder(const t_stack *a);
 size_t		stack_find_min_offset_from_start(const t_stack *a);
 void		stack_push_min(t_stack *a, t_stack *b, t_stats *stats);
 void		sort_simple_min_extraction(t_stack *a, t_stack *b, t_stats *stats);
+void		sort_three(t_stack *a, t_stats *stats);
+void		sort_small(t_stack *a, t_stack *b, t_stats *stats);
 void		rank_stack(t_stack *a);
 size_t		calculate_chunk_width(size_t size);
 void		sort_medium_chunk_based(t_stack *a, t_stack *b, t_stats *stats);

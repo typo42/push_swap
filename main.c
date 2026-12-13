@@ -19,7 +19,9 @@ void	execute_on_valid_input(t_stack *a, t_stack *b, t_options *options, t_stats 
 
 	disorder = compute_disorder(a);
 	effective_strategy = select_strategy(options->strategy, disorder);
-	if (disorder != 0.0)
+	if (disorder != 0.0 && options->strategy == ADAPTIVE && a->size <= 5)
+		sort_small(a, b, stats);
+	else if (disorder != 0.0)
 		sort(a, b, effective_strategy, stats);
 	if (options->benchmark_mode)
 		report_benchmark(disorder, options->strategy, effective_strategy, stats);
