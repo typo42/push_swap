@@ -3,23 +3,14 @@
 /*                                                       :::      ::::::::    */
 /*   sort_medium.c                                     :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: giarovoi <8361011@gmail.com>              #+#  +:+       +#+         */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/12 18:47:32 by giarovoi         #+#    #+#              */
-/*   Updated: 2026/12/12 18:47:32 by giarovoi        ###   ########.fr        */
+/*   Created: 2026/12/12 18:47:32 by username         #+#    #+#              */
+/*   Updated: 2026/12/14 01:04:49 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	sort_medium_chunk_based(t_stack *a, t_stack *b, t_stats *stats)
-{
-	size_t	width;
-
-	width = calculate_chunk_width(a->size);
-	push_chunks(a, b, width, stats);
-	return_chunks(a, b, width, stats);
-}
 
 size_t	calculate_chunk_width(size_t size)
 {
@@ -38,95 +29,75 @@ size_t	calculate_chunk_width(size_t size)
 	}
 }
 
-void	push_chunks(t_stack *a, t_stack *b, size_t width, t_stats *stats)
+static void	push_by_range(t_stack *a, t_stack *b, size_t range, t_stats *st)
 {
-	size_t	chunk;
-	size_t	remaining_in_chunk;
+	size_t	i;
 
-	chunk = 0;
+	i = 0;
 	while (a->size)
 	{
-		if (a->size < width)
-			remaining_in_chunk = a->size;
-		else
-			remaining_in_chunk = width;
-		while (remaining_in_chunk > 0)
+		if (a->head->rank <= i)
 		{
-			if ((a->head->rank >= width * chunk)
-					&& (a->head->rank < width * (chunk + 1)))
-			{
-				pb(a, b, stats);
-				remaining_in_chunk--;
-			}
+			pb(a, b, st);
+			i++;
+			if (a->size && a->head->rank > i + range)
+				rr(a, b, st);
 			else
-			{
-				ra(a, stats);
-			}
+				rb(b, st);
 		}
-		chunk++;
-	}
-}
-
-size_t	stack_find_max_offset_in_chunk(const t_stack *b, size_t remaining_in_chunk)
-{
-	size_t	current_position;
-	size_t	max_offset;
-	t_node	*current;
-	size_t	max_rank;
-
-	current = b->head;
-	max_rank = current->rank;
-	current_position = 0;
-	max_offset = 0;
-	while (current_position < remaining_in_chunk)
-	{
-		if (current->rank > max_rank)
+		else if (a->head->rank <= i + range)
 		{
-			max_rank = current->rank;
-			max_offset = current_position;
+			pb(a, b, st);
+			i++;
 		}
-		current = current->next;
-		current_position++;
-	}
-	return (max_offset);
-}
-
-void	stack_return_chunk_max(t_stack *a, t_stack *b, size_t remaining_in_chunk, t_stats *stats)
-{
-	size_t	rotations_n;
-	size_t	max_offset;
-
-	rotations_n = 0;
-	max_offset = stack_find_max_offset_in_chunk(b, remaining_in_chunk);
-	while (rotations_n < max_offset)
-	{
-		rb(b, stats);
-		rotations_n++;
-	}
-	pa(a, b, stats);
-	while (rotations_n > 0)
-	{
-		rrb(b, stats);
-		rotations_n--;
+		else
+			ra(a, st);
 	}
 }
 
-void	return_chunks(t_stack *a, t_stack *b, size_t width, t_stats *stats)
+static size_t	max_position(const t_stack *b)
 {
-	size_t	remaining_in_chunk;
+	t_node	*cur;
+	size_t	pos;
 
-	if (width == 0)
-		return ;
-	remaining_in_chunk = b->size % width;
-	if (remaining_in_chunk == 0)
-		remaining_in_chunk = width;
+	cur = b->head;
+	pos = 0;
+	while (cur->rank != b->size - 1)
+	{
+		cur = cur->next;
+		pos++;
+	}
+	return (pos);
+}
+
+static void	return_max_to_a(t_stack *a, t_stack *b, t_stats *st)
+{
+	size_t	pos;
+	size_t	down;
+
 	while (b->size)
 	{
-		while (remaining_in_chunk > 0)
+		pos = max_position(b);
+		down = b->size - pos;
+		while (pos > 0 && pos <= down)
 		{
-			stack_return_chunk_max(a, b, remaining_in_chunk, stats);
-			remaining_in_chunk--;
+			rb(b, st);
+			pos--;
 		}
-		remaining_in_chunk = width;
+		while (pos > down && down > 0)
+		{
+			rrb(b, st);
+			down--;
+		}
+		pa(a, b, st);
 	}
+}
+
+void	sort_medium_chunk_based(t_stack *a, t_stack *b, t_stats *stats)
+{
+	size_t	range;
+
+	range = calculate_chunk_width(a->size) * 3 / 2;
+	push_by_range(a, b, range, stats);
+	return_max_to_a(a, b, stats);
 }

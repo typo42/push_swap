@@ -3,10 +3,10 @@
 /*                                                       :::      ::::::::    */
 /*   push_swap.h                                       :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
-/*   By: giarovoi <8361011@gmail.com>              #+#  +:+       +#+         */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 16:49:11 by giarovoi         #+#    #+#              */
-/*   Updated: 2026/12/07 18:33:43 by giarovoi        ###   ########.fr        */
+/*   Created: 2026/12/02 16:49:11 by username         #+#    #+#              */
+/*   Updated: 2026/12/14 01:12:16 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,10 +104,6 @@ void		stack_push_min(t_stack *a, t_stack *b, t_stats *stats);
 void		sort_simple_min_extraction(t_stack *a, t_stack *b, t_stats *stats);
 void		rank_stack(t_stack *a);
 size_t		calculate_chunk_width(size_t size);
-void		push_chunks(t_stack *a, t_stack *b, size_t width, t_stats *stats);
-size_t		stack_find_max_offset_in_chunk(const t_stack *b, size_t remaining_in_chunk);
-void		stack_return_chunk_max(t_stack *a, t_stack *b, size_t remaining_in_chunk, t_stats *stats);
-void		return_chunks(t_stack *a, t_stack *b, size_t width, t_stats *stats);
 void		sort_medium_chunk_based(t_stack *a, t_stack *b, t_stats *stats);
 void		push_zero_bit_rotate_one_bit(t_stack *a, t_stack *b, size_t bit_index, t_stats *stats);
 void		return_all_nodes(t_stack *a, t_stack *b, t_stats *stats);
