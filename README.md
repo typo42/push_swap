@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by <giarovoi>, <enoguman>.*
+*This project has been created as part of the 42 curriculum by giarovoi, enoguman.*
 
 # push_swap
 
@@ -149,10 +149,10 @@ their own algorithm, whatever the input size.
 
 ## Contributions
 
-- **<login1>:** first version of the project: argument parsing and error handling, stack
+- **giarovoi:** first version of the project: argument parsing and error handling, stack
   data structure and the 11 operations, disorder metric, Simple / Medium / Complex
   strategies, adaptive selection, benchmark mode, Makefile.
-- **<login2>:** code review and fixes: `--simple` no longer runs radix afterwards, new
+- **enoguman:** code review and fixes: `--simple` no longer runs radix afterwards, new
   range-based Medium algorithm, `sort_small` base case for adaptive, removal of unused
   code, Norm fixes, README.
 
