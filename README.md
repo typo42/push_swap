@@ -1,6 +1,10 @@
 *This project has been created as part of the 42 curriculum by giarovoi, enoguman.*
 
-changes are expected!!!
+это удалим, просто вынесла сюда дополнительно из пдф требования
+The repository must clearly indicate both learners’ contributions in the README.md file. (в самом низу)
+You must document in your repository (e.g., README.md) the rationale for your
+thresholds, the internal techniques used in each regime, and a brief complexity
+argument (upper bounds) for time and space within the Push_swap model.
 
 # push_swap
 
@@ -149,30 +153,35 @@ their own algorithm, whatever the input size.
 | `--complex` | 1084 | 6784 |
 | `--adaptive` | ≤ 1084 | ≤ 6784 |
 
-## Contributions
-
-- **giarovoi:** first version of the project: argument parsing and error handling, stack
-  data structure and the 11 operations, disorder metric, Simple / Medium / Complex
-  strategies, adaptive selection, benchmark mode, Makefile.
-- **enoguman:** code review and fixes: `--simple` no longer runs radix afterwards, new
-  range-based Medium algorithm, `sort_small` base case for adaptive, removal of unused
-  code, Norm fixes, README.
-
 ## Resources
 
 - 42 subject: *push_swap* (v1.2).
-- Big-O notation and sorting algorithms: *Introduction to Algorithms* (Cormen et al.),
-  chapters on sorting; https://www.bigocheatsheet.com/
-- Radix sort: https://en.wikipedia.org/wiki/Radix_sort
-- Inversions and measuring disorder: https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics)
+- Radix Sort Algorithm Introduction in 5 Minutes by @CSDojo (https://youtu.be/XiuSW_mEn7g?si=42gJzCGmlUZ8esSW)
+- Push_Swap Tutorial by Leo Fu (https://medium.com/nerd-for-tech/push-swap-tutorial-fa746e6aba1e)
+- Learn Big O notation in 6 minutes by @BroCodez (https://youtu.be/XMUe3zFhM5c?si=30aNlSswQh1fVY2r)
 
 ### Use of AI
 
-Claude (Anthropic) was used as an assistant for:
-- reviewing the first version and finding bugs and Norm issues;
-- explaining the algorithms and complexity classes;
-- proposing the new Medium algorithm and the `sort_small` base case, and writing test
-  scripts to check correctness and operation counts;
-- drafting this README.
+AI was used as an assistant for:
+- helping us deeply understand the algorithms and complexity classes;
+- supporting our choice between different algorithms by highlighting the strengths and weaknesses of each option;
+- proposing the `sort_small` option: in adaptive mode, stacks of 5 or fewer numbers are sorted with a dedicated small-case routine, which fits within every complexity class.
 
 All changes were reviewed, tested and committed by us.
+
+
+## Contributions
+
+**Both:** before writing any code, we discussed the possible strategies together, compared the options and drew up a plan for the project.
+
+**giarovoi:**
+- wrote the core structure of the project, following the plan we agreed on (stacks, parsing, operations, program flow);
+- implemented the Simple and Complex (radix) algorithms;
+- did the final review of the whole code after all fixes, before submission.
+
+**enoguman:**
+- implemented the Adaptive and Medium (chunk-based) algorithms;
+- did code review, fixed bugs and tested the program;
+- consulted AI about possible improvements and added `sort_small` for stacks of 5 or fewer numbers;
+- fixed Norm issues;
+- wrote README.md
