@@ -3,13 +3,13 @@
 int parse_options(const char *str, t_options *options)
 {
     if (ft_strncmp(str, "--simple", 9) == 0)
-        options->strategy = SIMPLE;
+        options->requested_strategy = SIMPLE;
     else if (ft_strncmp(str, "--medium", 9) == 0)
-        options->strategy = MEDIUM;
+        options->requested_strategy = MEDIUM;
     else if (ft_strncmp(str, "--complex", 10) == 0)
-        options->strategy = COMPLEX;
+        options->requested_strategy = COMPLEX;
     else if (ft_strncmp(str, "--adaptive", 11) == 0)
-        options->strategy = ADAPTIVE;
+        options->requested_strategy = ADAPTIVE;
     else if (ft_strncmp(str, "--bench", 8) == 0)
         options->benchmark_mode = 1;
     else

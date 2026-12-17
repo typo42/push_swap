@@ -1,15 +1,15 @@
 #include "push_swap.h"
 
-t_options   options_init()
+t_options   options_init(void)
 {
     t_options options;
     
-    options.strategy = ADAPTIVE;
+    options.requested_strategy = ADAPTIVE;
     options.benchmark_mode = 0;
     return (options);
 }
 
-t_stack stack_init()
+t_stack stack_init(void)
 {
     t_stack stack;
 
@@ -19,7 +19,7 @@ t_stack stack_init()
     return (stack);
 }
 
-t_stats   stats_init()
+t_stats   stats_init(void)
 {
     t_stats stats;
 
