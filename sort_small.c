@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	sort_three(t_stack *a, t_stats *stats)
+static void	sort_three(t_stack *a, t_stats *stats)
 {
 	int	first;
 	int	second;
@@ -31,6 +31,8 @@ void	sort_three(t_stack *a, t_stats *stats)
 
 void	sort_small(t_stack *a, t_stack *b, t_stats *stats)
 {
+	if (a->size < 2)
+		return ;
 	if (a->size == 2)
 	{
 		if (a->head->value > a->head->next->value)

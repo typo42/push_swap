@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-int	stack_append(t_stack *stack, int value)
+static int	stack_append(t_stack *stack, int value)
 {
     t_node  *new;
     new = malloc(sizeof(t_node));
@@ -34,7 +34,7 @@ void    stack_clear(t_stack *stack)
     stack->size = 0;
 }
 
-int	stack_contains(const t_stack *stack, int value)
+static int	stack_contains(const t_stack *stack, int value)
 {
     t_node *current;
 

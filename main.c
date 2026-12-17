@@ -12,19 +12,16 @@
 
 #include "push_swap.h"
 
-void	execute_on_valid_input(t_stack *a, t_stack *b, t_options *options, t_stats *stats)
+static void	execute_on_valid_input(t_stack *a, t_stack *b, t_options *options, t_stats *stats)
 {
 	double		disorder;
-	t_strategy	effective_strategy;
 
 	disorder = compute_disorder(a);
-	effective_strategy = select_strategy(options->strategy, disorder);
-	if (disorder != 0.0 && options->strategy == ADAPTIVE && a->size <= 5)
-		sort_small(a, b, stats);
-	else if (disorder != 0.0)
-		sort(a, b, effective_strategy, stats);
+	select_strategy(options, disorder);
+	if (disorder != 0.0)
+		sort(a, b, options, stats);
 	if (options->benchmark_mode)
-		report_benchmark(disorder, options->strategy, effective_strategy, stats);
+		report_benchmark(disorder, options, stats);
 	stack_clear(a);
 	stack_clear(b);
 }
@@ -41,6 +38,8 @@ int	main(int argc, char **argv)
 	index = 1;
 	while (index < argc && parse_options(argv[index], &options))
 		index++;
+	if (index == argc)
+		return (0);
 	a = stack_init();
 	b = stack_init();
 	stats = stats_init();

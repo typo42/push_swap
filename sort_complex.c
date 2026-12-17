@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void    push_zero_bit_rotate_one_bit(t_stack *a, t_stack *b, size_t bit_index, t_stats *stats)
+static void    push_zero_bit_rotate_one_bit(t_stack *a, t_stack *b, size_t bit_index, t_stats *stats)
 {
     size_t  n;
     size_t  i;
@@ -16,7 +16,7 @@ void    push_zero_bit_rotate_one_bit(t_stack *a, t_stack *b, size_t bit_index, t
         i++;
     }
 }
-void    return_all_nodes(t_stack *a, t_stack *b, t_stats *stats)
+static void    return_all_nodes(t_stack *a, t_stack *b, t_stats *stats)
 {
     while (b->size)
         pa(a, b, stats);

@@ -28,17 +28,7 @@
 ** calculate_chunk_width is unchanged.
 */
 
-void	sort_medium_chunk_based(t_stack *a, t_stack *b, t_stats *stats)
-{
-	size_t	width;
-
-	width = calculate_chunk_width(a->size);
-	push_chunks(a, b, width, stats);
-	while (b->size)
-		stack_return_chunk_max(a, b, stats);
-}
-
-size_t	calculate_chunk_width(size_t size)
+static size_t	calculate_chunk_width(size_t size)
 {
 	size_t	width;
 
@@ -55,7 +45,7 @@ size_t	calculate_chunk_width(size_t size)
 	}
 }
 
-void	push_chunks(t_stack *a, t_stack *b, size_t width, t_stats *stats)
+static void	push_chunks(t_stack *a, t_stack *b, size_t width, t_stats *stats)
 {
 	size_t	chunk;
 	size_t	remaining_in_chunk;
@@ -84,7 +74,7 @@ void	push_chunks(t_stack *a, t_stack *b, size_t width, t_stats *stats)
 	}
 }
 
-size_t	stack_find_max_offset_in_chunk(const t_stack *b, size_t n)
+static size_t	stack_find_max_offset_in_chunk(const t_stack *b, size_t n)
 {
 	size_t	current_position;
 	size_t	max_offset;
@@ -108,7 +98,7 @@ size_t	stack_find_max_offset_in_chunk(const t_stack *b, size_t n)
 	return (max_offset);
 }
 
-void	stack_return_chunk_max(t_stack *a, t_stack *b, t_stats *stats)
+static void	stack_return_chunk_max(t_stack *a, t_stack *b, t_stats *stats)
 {
 	size_t	rotations_n;
 	size_t	max_offset;
@@ -127,4 +117,14 @@ void	stack_return_chunk_max(t_stack *a, t_stack *b, t_stats *stats)
 		rotations_n--;
 	}
 	pa(a, b, stats);
+}
+
+void	sort_medium_chunk_based(t_stack *a, t_stack *b, t_stats *stats)
+{
+	size_t	width;
+
+	width = calculate_chunk_width(a->size);
+	push_chunks(a, b, width, stats);
+	while (b->size)
+		stack_return_chunk_max(a, b, stats);
 }

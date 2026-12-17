@@ -44,7 +44,8 @@ typedef enum e_strategy
 
 typedef struct s_options
 {
-	t_strategy	strategy;
+	t_strategy	requested_strategy;
+	t_strategy	effective_strategy;
 	int			benchmark_mode;
 }	t_options;
 
@@ -67,9 +68,9 @@ void		ps_putsize_fd(size_t n, int fd);
 t_options	options_init(void);
 t_stack		stack_init(void);
 t_stats		stats_init(void);
-t_strategy	select_strategy(t_strategy requested_strategy, double disorder);
-void		sort(t_stack *a, t_stack *b, t_strategy strategy, t_stats *stats);
-void		report_benchmark(double disorder, t_strategy requested_strategy, t_strategy effective_strategy, const t_stats *stats);
+void		select_strategy(t_options *options, double disorder);
+void		sort(t_stack *a, t_stack *b, const t_options *options, t_stats *stats);
+void   		report_benchmark(double disorder, const t_options *options, const t_stats *stats);
 void		stack_push(t_stack *dst, t_stack *src);
 void		stack_swap(t_stack *stack);
 void		stack_rotate(t_stack *stack);
@@ -85,26 +86,16 @@ void		rr(t_stack *a, t_stack *b, t_stats *stats);
 void		rra(t_stack *a, t_stats *stats);
 void		rrb(t_stack *b, t_stats *stats);
 void		rrr(t_stack *a, t_stack *b, t_stats *stats);
-int			stack_append(t_stack *stack, int value);
 void		stack_clear(t_stack *stack);
-int			stack_contains(const t_stack *stack, int value);
 int			build_stack(t_stack *a, int argc, char **argv, int index);
 int			parse_options(const char *str, t_options *options);
 int			parse_int(const char *str, int *result);
 double		compute_disorder(const t_stack *a);
-size_t		stack_find_min_offset_from_start(const t_stack *a);
 void		stack_push_min(t_stack *a, t_stack *b, t_stats *stats);
 void		sort_simple_min_extraction(t_stack *a, t_stack *b, t_stats *stats);
-void		sort_three(t_stack *a, t_stats *stats);
 void		sort_small(t_stack *a, t_stack *b, t_stats *stats);
 void		rank_stack(t_stack *a);
-size_t		calculate_chunk_width(size_t size);
-void		push_chunks(t_stack *a, t_stack *b, size_t width, t_stats *stats);
-size_t		stack_find_max_offset_in_chunk(const t_stack *b, size_t n);
-void		stack_return_chunk_max(t_stack *a, t_stack *b, t_stats *stats);
 void		sort_medium_chunk_based(t_stack *a, t_stack *b, t_stats *stats);
-void		push_zero_bit_rotate_one_bit(t_stack *a, t_stack *b, size_t bit_index, t_stats *stats);
-void		return_all_nodes(t_stack *a, t_stack *b, t_stats *stats);
 void		sort_complex_radix_lsd(t_stack *a, t_stack *b, t_stats *stats);
 
 #endif
