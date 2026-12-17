@@ -20,9 +20,11 @@ The program embeds four strategies, selectable at runtime:
 | Flag | Strategy | Class (in number of operations) |
 |---|---|---|
 | `--simple` | Min extraction | O(n²) |
-| `--medium` | Range-based chunk sorting | O(n√n) |
+| `--medium` | Chunk-based sorting | O(n√n) |
 | `--complex` | LSD radix sort on ranks | O(n log n) |
-| `--adaptive` (default) | Picks one of the three above from the measured disorder | see below |
+| `--adaptive` (default) | Selects a strategy (one of the three above) from the measured disorder; the algorithm then run is `sort_small` for inputs of 5 or fewer numbers, otherwise the algorithm of the selected strategy | see Adaptive below |
+
+// надо понять дописывать ли в ридми про сортсмол //
 
 An optional `--bench` flag prints statistics to standard error after sorting.
 
@@ -46,18 +48,9 @@ Compiled with `cc -Wall -Wextra -Werror`. The Makefile does not relink.
 ```
 
 - Flags must come before the numbers. The first number is the top of stack `a`.
-- Without arguments the program prints nothing.
+- Without numbers (even with flags only) the program prints nothing.
 - On invalid input (not an integer, out of `int` range, duplicates) it prints `Error\n`
   on standard error.
-
-Examples:
-
-```sh
-./push_swap 2 1 3 6 5 8
-./push_swap --complex 4 67 3 87 23 | ./checker_linux 4 67 3 87 23
-ARG=$(shuf -i 0-9999 -n 500 | tr '\n' ' '); ./push_swap $ARG | wc -l
-./push_swap --bench $ARG 2> bench.txt | ./checker_linux $ARG
-```
 
 ### Benchmark mode
 
@@ -72,86 +65,95 @@ total_ops: 1084
 pa: 384
 pb: 384
 sa: 0
-...
+sb: 0
+ss: 0
+ra: 316
+rb: 0
+rr: 0
+rra: 0
+rrb: 0
 rrr: 0
 ```
 
 ## Algorithms
 
-All algorithms work on **ranks**: every value is replaced by its position in sorted order
-(0 … n−1), computed once before sorting. Stacks are singly linked lists with `head`,
-`tail` and `size`, so `ra`/`rb` and pushes are O(1).
+### Preparation
 
-### Disorder
+1. **Ranks.** Before Medium and Complex, every value gets its rank, its position in
+   sorted order (0 … n−1). This makes chunks (ranges of ranks) and radix (bits of ranks)
+   possible. Simple and `sort_small` only look for the minimum, so they use the values
+   directly.
+2. **Disorder.** We count "mistake" pairs, pairs (i, j) where i is above j but
+   `a[i] > a[j]`, and divide by the number of all pairs. 0 = sorted, 1 = reverse sorted.
+   If disorder is 0, nothing is printed.
 
-Before any move, the program computes the share of "mistake" pairs: pairs (i, j) with
-i above j but `a[i] > a[j]`, divided by the number of all pairs. 0 means sorted, 1 means
-reverse sorted.
+Stacks are singly linked lists with `head`, `tail` and `size`. Every operation works in
+place, so the extra memory of all algorithms is O(1) besides the n nodes.
 
 ### Simple: min extraction — O(n²)
 
-Repeat while `a` is not empty: find the minimum, bring it to the top with `ra` or `rra`
-(whichever path is shorter), then `pb`. At the end `b` holds the numbers in descending
-order, so `n` times `pa` finishes the sort.
+1. Find the minimum of `a`.
+2. Bring it to the top by the shorter way (`ra` or `rra`), then `pb`.
+3. Repeat until `a` is empty; `b` is now in descending order, so n × `pa` finishes.
 
-*Bound:* each extraction costs at most n/2 rotations + 1 push, n extractions + n `pa`
-→ at most n²/2 + 2n operations = O(n²). Extra space: O(1).
+*Why:* the easiest correct method. *Bound:* each extraction ≤ n/2 rotations + 1 push,
+plus n `pa` → ≤ n²/2 + 2n operations = O(n²).
 
-### Medium: range-based chunks — O(n√n)
+### Medium: chunk-based sorting — O(n√n)
 
-1. **Push phase.** Keep a counter `i` (how many numbers are already in `b`) and a window
-   size `range ≈ 1.5·√n` (15 for 100 numbers, 34 for 500). For the top of `a`:
-   - rank ≤ i → `pb`, then `rb` (small numbers go to the bottom of `b`; if the next top of
-     `a` must be rotated anyway, `rr` does both moves at once);
-   - rank ≤ i + range → `pb`;
-   - otherwise → `ra`.
-2. **Return phase.** While `b` is not empty: find the maximum of `b`, rotate it to the top
-   by the shorter way (`rb` or `rrb`), `pa`.
+1. Split the ranks into chunks of `w = ⌈√n⌉` consecutive ranks (10 for 100 numbers,
+   23 for 500).
+2. Push the chunks to `b` from the smallest: the top of `a` goes to `b` (`pb`) if it
+   belongs to the current chunk, otherwise `ra`.
+3. Return: find the maximum of `b`, bring it to the top by the shorter way (`rb` or
+   `rrb`), `pa`. Repeat until `b` is empty. `b` is never rotated back.
 
-*Bound:* during one full turn of `a`, every number inside the window is pushed, so `i`
-grows by about `range` per turn: at most n/range ≈ √n turns of at most n rotations →
-O(n√n). The push phase leaves `b` roughly ordered (larger numbers near the top, smaller
-near the bottom), so the maximum is never far from one end and the return phase is also
-O(n√n). Extra space: O(1).
+*Why:* √n chunks balance two costs: fewer chunks mean fewer passes over `a`, smaller
+chunks mean a shorter search in `b`. Choosing the shorter direction and not rotating
+back were our main improvements of the return phase. *Bound:* ≈ √n chunks × ≤ n
+rotations → O(n√n) for the push phase; the maximum is always inside the current chunk,
+at most w positions from the top → ≤ w + 1 operations per number, O(n√n).
 
 ### Complex: LSD radix sort on ranks — O(n log n)
 
-For every bit of the ranks, from the lowest: go through all of `a`; bit = 0 → `pb`,
-bit = 1 → `ra`; then push everything back with `pa`. After the last bit `a` is sorted.
+1. For each bit of the ranks, from the lowest: go through all of `a`, bit 0 → `pb`,
+   bit 1 → `ra`.
+2. Push everything back with `pa`.
+3. After ⌈log₂ n⌉ bits `a` is sorted.
 
-*Bound:* ⌈log₂ n⌉ passes, each at most 2n operations → O(n log n). Extra space: O(1).
+*Why:* simple, predictable, and the best class. *Bound:* ⌈log₂ n⌉ passes × ≤ 2n
+operations = O(n log n). The count depends only on n (1084 for 100, 6784 for 500).
 
 ### Adaptive (default)
 
-The thresholds come from the subject, and for each regime we use the algorithm of the
-required class:
+1. Compute the disorder and select a strategy:
 
-| Disorder | Algorithm | Class |
+| Disorder | Strategy | Class |
 |---|---|---|
 | < 0.2 | Simple | O(n²) |
 | 0.2 ≤ d < 0.5 | Medium | O(n√n) |
 | ≥ 0.5 | Complex | O(n log n) |
 
-*Rationale:* a low-disorder input is almost sorted, so a quadratic method is acceptable
-there; random inputs have disorder close to 0.5 and therefore go to Medium or Complex,
-which are the fastest of our algorithms on large inputs.
+2. Choose the algorithm to run: `sort_small` if there are 5 or fewer numbers, otherwise
+   the algorithm of the selected strategy.
 
-**Base case n ≤ 5.** In adaptive mode, inputs of at most 5 numbers are handled by a
-dedicated routine (`sort_small`): 2 numbers → at most `sa`; 3 numbers → at most 2
-operations (`ra`/`rra` + `sa`); 4–5 numbers → the minima go to `b`, the remaining 3 are
-sorted, then `pa`. This never needs more than 10 operations, a constant, so it respects
-every regime's bound. It is not a fourth strategy: `--bench` still reports the strategy
-chosen from the disorder. Forced flags (`--simple`, `--medium`, `--complex`) always run
-their own algorithm, whatever the input size.
+*Why these thresholds:* they come from the subject. An almost sorted input needs few
+moves even with a quadratic method; more disorder needs a better class.
 
-### Results (worst case over random inputs)
+*Why `sort_small`:* small inputs are tested without a flag. 2 numbers → at most `sa`;
+3 numbers → at most 2 operations; 4–5 numbers → push the minima to `b`, sort the
+remaining 3, `pa` back. At most 10 operations, a constant, so it fits every class.
+It is a base case, not a fourth strategy: `--bench` still reports the strategy selected
+from the disorder. Forced flags (`--simple`, `--medium`, `--complex`) always run their
+own algorithm, whatever the size.
 
-| Strategy | 100 numbers | 500 numbers |
+### Results (random inputs, number of operations)
+
+| Strategy | 100 numbers: worst / average | 500 numbers: worst / average |
 |---|---|---|
-| `--simple` | ~1700 | ~35 000 |
-| `--medium` | ~620 | ~5100 |
-| `--complex` | 1084 | 6784 |
-| `--adaptive` | ≤ 1084 | ≤ 6784 |
+| `--simple` | 1684 / 1467 | 34 631 / 32 300 |
+| `--medium` | 869 / 811 | 8311 / 8074 |
+| `--complex` | 1084 / 1084 | 6784 / 6784 |
 
 ## Resources
 
