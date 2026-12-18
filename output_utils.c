@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   output_utils.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: enoguman <enoguman@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/18 21:28:00 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 21:29:02 by enoguman         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-void ps_putsize_fd(size_t n, int fd)
+void	ps_putsize_fd(size_t n, int fd)
 {
 	if (n >= 10)
 		ps_putsize_fd(n / 10, fd);

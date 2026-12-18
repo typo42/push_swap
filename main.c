@@ -1,20 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   main.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: giarovoi <8361011@gmail.com>              #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/07 18:33:57 by giarovoi         #+#    #+#              */
-/*   Updated: 2026/12/07 18:47:08 by giarovoi        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: enoguman <enoguman@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 18:33:57 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 21:18:55 by enoguman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	execute_on_valid_input(t_stack *a, t_stack *b, t_options *options, t_stats *stats)
+static void	execute_on_valid_input(t_stack *a, t_stack *b,
+		t_options *options, t_stats *stats)
 {
-	double		disorder;
+	double	disorder;
 
 	disorder = compute_disorder(a);
 	select_strategy(options, disorder);

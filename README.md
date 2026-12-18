@@ -1,11 +1,5 @@
 *This project has been created as part of the 42 curriculum by giarovoi, enoguman.*
 
-это удалим, просто вынесла сюда дополнительно из пдф требования
-The repository must clearly indicate both learners’ contributions in the README.md file. (в самом низу)
-You must document in your repository (e.g., README.md) the rationale for your
-thresholds, the internal techniques used in each regime, and a brief complexity
-argument (upper bounds) for time and space within the Push_swap model.
-
 # push_swap
 
 ## Description
@@ -22,9 +16,7 @@ The program embeds four strategies, selectable at runtime:
 | `--simple` | Min extraction | O(n²) |
 | `--medium` | Chunk-based sorting | O(n√n) |
 | `--complex` | LSD radix sort on ranks | O(n log n) |
-| `--adaptive` (default) | Selects a strategy (one of the three above) from the measured disorder; the algorithm then run is `sort_small` for inputs of 5 or fewer numbers, otherwise the algorithm of the selected strategy | see Adaptive below |
-
-// надо понять дописывать ли в ридми про сортсмол //
+| `--adaptive` (default) | Selects one of the above strategies based on the measured disorder. For small inputs (5 or less numbers) the program runs a separate branch `sort_small` which is more efficient in that case, otherwise the selected strategy's algorithm is used | see Adaptive below |
 
 An optional `--bench` flag prints statistics to standard error after sorting.
 
@@ -35,7 +27,7 @@ An optional `--bench` flag prints statistics to standard error after sorting.
 ```sh
 make        # builds libft (libft/) and then push_swap
 make clean  # removes object files
-make fclean # removes object files and the binary
+make fclean # removes object files and the executable file
 make re     # rebuilds everything
 ```
 
@@ -87,10 +79,7 @@ rrr: 0
    `a[i] > a[j]`, and divide by the number of all pairs. 0 = sorted, 1 = reverse sorted.
    If disorder is 0, nothing is printed.
 
-Stacks are singly linked lists with `head`, `tail` and `size`. Every operation works in
-place, so the extra memory of all algorithms is O(1) besides the n nodes.
-
-### Simple: min extraction — O(n²)
+### Simple: min extraction - O(n²)
 
 1. Find the minimum of `a`.
 2. Bring it to the top by the shorter way (`ra` or `rra`), then `pb`.
@@ -99,29 +88,28 @@ place, so the extra memory of all algorithms is O(1) besides the n nodes.
 *Why:* the easiest correct method. *Bound:* each extraction ≤ n/2 rotations + 1 push,
 plus n `pa` → ≤ n²/2 + 2n operations = O(n²).
 
-### Medium: chunk-based sorting — O(n√n)
+### Medium: chunk-based sorting - O(n√n)
 
-1. Split the ranks into chunks of `w = ⌈√n⌉` consecutive ranks (10 for 100 numbers,
+1. Split the ranks into chunks of consecutive ranks with `width = ⌈√n⌉` (10 for 100 numbers,
    23 for 500).
 2. Push the chunks to `b` from the smallest: the top of `a` goes to `b` (`pb`) if it
    belongs to the current chunk, otherwise `ra`.
 3. Return: find the maximum of `b`, bring it to the top by the shorter way (`rb` or
-   `rrb`), `pa`. Repeat until `b` is empty. `b` is never rotated back.
+   `rrb`), `pa`. Repeat until `b` is empty. `b` is never rotated back. The return part is essentially max extraction, but the previous pre-sorting by chunks significantly reduces the number of rotations during the extraction.
 
 *Why:* √n chunks balance two costs: fewer chunks mean fewer passes over `a`, smaller
-chunks mean a shorter search in `b`. Choosing the shorter direction and not rotating
-back were our main improvements of the return phase. *Bound:* ≈ √n chunks × ≤ n
+chunks mean a shorter search in `b`. *Bound:* ≈ √n chunks × ≤ n
 rotations → O(n√n) for the push phase; the maximum is always inside the current chunk,
 at most w positions from the top → ≤ w + 1 operations per number, O(n√n).
 
-### Complex: LSD radix sort on ranks — O(n log n)
+### Complex: LSD radix sort - O(n log n)
 
 1. For each bit of the ranks, from the lowest: go through all of `a`, bit 0 → `pb`,
    bit 1 → `ra`.
 2. Push everything back with `pa`.
-3. After ⌈log₂ n⌉ bits `a` is sorted.
+3. After each full pass, the rightmost part of the numbers (up to bit n) is sorted and the order remains unchanged henceforth. When the sorting finished with the leftmost bit, the entire stack sorted.
 
-*Why:* simple, predictable, and the best class. *Bound:* ⌈log₂ n⌉ passes × ≤ 2n
+*Why:* simple, predictable, and the best class. *Bound:*  ⌈log₂ n⌉passes × ≤ 2n
 operations = O(n log n). The count depends only on n (1084 for 100, 6784 for 500).
 
 ### Adaptive (default)
@@ -142,7 +130,7 @@ moves even with a quadratic method; more disorder needs a better class.
 
 *Why `sort_small`:* small inputs are tested without a flag. 2 numbers → at most `sa`;
 3 numbers → at most 2 operations; 4–5 numbers → push the minima to `b`, sort the
-remaining 3, `pa` back. At most 10 operations, a constant, so it fits every class.
+remaining 3, `pa` back. At most 10 operations O(1), a constant, so it fits every class.
 It is a base case, not a fourth strategy: `--bench` still reports the strategy selected
 from the disorder. Forced flags (`--simple`, `--medium`, `--complex`) always run their
 own algorithm, whatever the size.
@@ -165,7 +153,7 @@ own algorithm, whatever the size.
 ### Use of AI
 
 AI was used as an assistant for:
-- helping us deeply understand the algorithms and complexity classes;
+- helping us understand the algorithms and complexity classes;
 - supporting our choice between different algorithms by highlighting the strengths and weaknesses of each option;
 - proposing the `sort_small` option: in adaptive mode, stacks of 5 or fewer numbers are sorted with a dedicated small-case routine, which fits within every complexity class.
 
@@ -174,16 +162,13 @@ All changes were reviewed, tested and committed by us.
 
 ## Contributions
 
-**Both:** before writing any code, we discussed the possible strategies together, compared the options and drew up a plan for the project.
+**Both:** before writing any code, we discussed the possible strategies together, compared the options and drew up a plan for the project. In the end, we did code review, fixed bugs and tested the program.
 
 **giarovoi:**
-- wrote the core structure of the project, following the plan we agreed on (stacks, parsing, operations, program flow);
+- wrote the base structure of the project, following the plan we agreed on (stacks, parsing, operations, program flow);
 - implemented the Simple and Complex (radix) algorithms;
-- did the final review of the whole code after all fixes, before submission.
 
 **enoguman:**
 - implemented the Adaptive and Medium (chunk-based) algorithms;
-- did code review, fixed bugs and tested the program;
-- consulted AI about possible improvements and added `sort_small` for stacks of 5 or fewer numbers;
-- fixed Norm issues;
+- added `sort_small` for stacks of 5 or fewer numbers;
 - wrote README.md

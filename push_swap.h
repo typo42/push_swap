@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push_swap.h                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 16:49:11 by username         #+#    #+#              */
-/*   Updated: 2026/12/15 02:19:11 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: enoguman <enoguman@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 16:49:11 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 21:18:59 by enoguman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,10 @@ t_options	options_init(void);
 t_stack		stack_init(void);
 t_stats		stats_init(void);
 void		select_strategy(t_options *options, double disorder);
-void		sort(t_stack *a, t_stack *b, const t_options *options, t_stats *stats);
-void   		report_benchmark(double disorder, const t_options *options, const t_stats *stats);
+void		sort(t_stack *a, t_stack *b, const t_options *options,
+				t_stats *stats);
+void		report_benchmark(double disorder, const t_options *options,
+				const t_stats *stats);
 void		stack_push(t_stack *dst, t_stack *src);
 void		stack_swap(t_stack *stack);
 void		stack_rotate(t_stack *stack);

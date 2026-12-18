@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   benchmark_utils.c                                 :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/16 16:00:37 by username         #+#    #+#              */
-/*   Updated: 2026/12/16 16:02:33 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   benchmark_utils.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: enoguman <enoguman@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 16:00:37 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 21:28:37 by enoguman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,9 @@ static void	print_count(const t_stats *stats)
 {
 	size_t	total_ops;
 
-	total_ops = stats->pa + stats->pb + stats->sa + stats->sb + stats->ss
-	+stats->ra + stats->rb + stats->rr + stats->rra + stats->rrb + stats->rrr;
+	total_ops = stats->pa + stats->pb + stats->sa + stats->sb
+		+stats->ss + stats->ra + stats->rb + stats->rr
+		+stats->rra + stats->rrb + stats->rrr;
 	ft_putstr_fd("total_ops: ", 2);
 	ps_putsize_fd(total_ops, 2);
 	ft_putchar_fd('\n', 2);
@@ -77,7 +78,8 @@ static void	print_count(const t_stats *stats)
 	print_counter("rrr", stats->rrr);
 }
 
-void	report_benchmark(double disorder, const t_options *options, const t_stats *stats)
+void	report_benchmark(double disorder, const t_options *options,
+		const t_stats *stats)
 {
 	print_disorder(disorder);
 	print_strategy(options);

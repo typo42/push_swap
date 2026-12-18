@@ -1,32 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   sort_medium.c                                     :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/12 18:47:32 by username         #+#    #+#              */
-/*   Updated: 2026/12/15 02:18:59 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   sort_medium.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: enoguman <enoguman@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/12 18:47:32 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 21:19:01 by enoguman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-/*
-** Changes compared to the first version (only the return phase):
-** - stack_return_chunk_max now looks for the maximum in the whole of b
-**   (not only in the current chunk);
-** - it rotates b towards the maximum by the shorter way: rb if the maximum
-**   is in the upper half, rrb otherwise;
-** - after pa, b is no longer rotated back: rotating back only added
-**   useless moves (about 11800 -> 8400 operations for 500 numbers);
-** - return_chunks was removed and its loop moved into
-**   sort_medium_chunk_based, because the Norm allows at most
-**   5 functions per file;
-** - remaining_in_chunk was renamed to n to keep lines under 80 columns.
-** - push_chunks: only the indentation of the && line was fixed (Norm).
-** calculate_chunk_width is unchanged.
-*/
 
 static size_t	calculate_chunk_width(size_t size)
 {
@@ -60,7 +44,7 @@ static void	push_chunks(t_stack *a, t_stack *b, size_t width, t_stats *stats)
 		while (remaining_in_chunk > 0)
 		{
 			if ((a->head->rank >= width * chunk)
-					&& (a->head->rank < width * (chunk + 1)))
+				&& (a->head->rank < width * (chunk + 1)))
 			{
 				pb(a, b, stats);
 				remaining_in_chunk--;

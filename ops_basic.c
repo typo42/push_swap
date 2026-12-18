@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   push.c                                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: giarovoi <8361011@gmail.com>              #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/02 14:32:07 by giarovoi         #+#    #+#              */
-/*   Updated: 2026/12/02 16:52:05 by giarovoi        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ops_basic.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: enoguman <enoguman@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 14:32:07 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 21:28:47 by enoguman         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ void	stack_swap(t_stack *stack)
 	t_node	*second;
 
 	if (stack->size < 2)
-		return;
+		return ;
 	if (stack->size == 2)
 		stack->tail = stack->head;
 	first = stack->head;
@@ -51,20 +51,21 @@ void	stack_rotate(t_stack *stack)
 	t_node	*second;
 
 	if (stack->size < 2)
-		return;
+		return ;
 	second = stack->head->next;
 	stack->tail->next = stack->head;
 	stack->tail = stack->head;
 	stack->tail->next = NULL;
 	stack->head = second;
 }
+
 void	stack_reverse_rotate(t_stack *stack)
 {
 	t_node	*current;
 	t_node	*last;
 
 	if (stack->size < 2)
-		return;
+		return ;
 	current = stack->head;
 	while (current->next->next != NULL)
 		current = current->next;
